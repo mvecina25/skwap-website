@@ -1,0 +1,79 @@
+<svg width="720" height="240" viewBox="0 0 720 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Skwap glass logo</title>
+  <desc id="desc">A premium 3D glass isometric graduation cap mark with the Skwap wordmark.</desc>
+  <defs>
+    <linearGradient id="glassBody" x1="55" y1="36" x2="202" y2="204" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FDFF" stop-opacity="0.92"/>
+      <stop offset="0.16" stop-color="#35B8E8" stop-opacity="0.84"/>
+      <stop offset="0.38" stop-color="#3F5FE0" stop-opacity="0.82"/>
+      <stop offset="0.64" stop-color="#7B35D8" stop-opacity="0.82"/>
+      <stop offset="0.86" stop-color="#C93496" stop-opacity="0.84"/>
+      <stop offset="1" stop-color="#DFA9D4" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="glassEdge" x1="46" y1="52" x2="212" y2="192" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.26" stop-color="#59CFEA" stop-opacity="0.7"/>
+      <stop offset="0.52" stop-color="#5732CF" stop-opacity="0.74"/>
+      <stop offset="0.78" stop-color="#C93496" stop-opacity="0.74"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="depth" x1="72" y1="188" x2="196" y2="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B72D86" stop-opacity="0.38"/>
+      <stop offset="0.46" stop-color="#4525C7" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#1286C6" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="word" x1="254" y1="77" x2="536" y2="164" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.32" stop-color="#8DDDEA"/>
+      <stop offset="0.62" stop-color="#B8A7EA"/>
+      <stop offset="1" stop-color="#DFA9D4"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="257" y1="169" x2="511" y2="169" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0EA5E9"/>
+      <stop offset="0.5" stop-color="#5732CF"/>
+      <stop offset="1" stop-color="#C93496"/>
+    </linearGradient>
+    <linearGradient id="capTop" x1="67" y1="86" x2="190" y2="131" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="0.18" stop-color="#58D0EE" stop-opacity="0.86"/>
+      <stop offset="0.48" stop-color="#455AD8" stop-opacity="0.86"/>
+      <stop offset="0.74" stop-color="#863DD8" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="#D33A9F" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="capUnder" x1="82" y1="129" x2="174" y2="171" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#238FCB" stop-opacity="0.72"/>
+      <stop offset="0.5" stop-color="#5530C9" stop-opacity="0.84"/>
+      <stop offset="1" stop-color="#B72D86" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="tassel" x1="167" y1="105" x2="190" y2="172" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.28" stop-color="#66CFE8"/>
+      <stop offset="0.66" stop-color="#7B35D8"/>
+      <stop offset="1" stop-color="#C93496"/>
+    </linearGradient>
+    <filter id="floatShadow" x="30" y="166" width="196" height="74" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="crystalShadow" x="23" y="14" width="218" height="216" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#060716" flood-opacity="0.42"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#5530C9" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <ellipse cx="128" cy="205" rx="72" ry="18" fill="#02030A" fill-opacity="0.55" filter="url(#floatShadow)"/>
+  <path d="M54 101.5C54 88.5 60.9 76.5 72.2 70L111.7 47.2C122 41.2 134.8 41.2 145.1 47.2L184.2 69.8C195.5 76.3 202.4 88.3 202.4 101.3V146.7C202.4 159.7 195.5 171.7 184.2 178.2L144.7 201C134.4 207 121.6 207 111.3 201L72.2 178.4C60.9 171.9 54 159.9 54 146.9V101.5Z" fill="url(#depth)" opacity="0.88"/>
+  <path d="M54 95.5C54 82.5 60.9 70.5 72.2 64L111.7 41.2C122 35.2 134.8 35.2 145.1 41.2L184.2 63.8C195.5 70.3 202.4 82.3 202.4 95.3V140.7C202.4 153.7 195.5 165.7 184.2 172.2L144.7 195C134.4 201 121.6 201 111.3 195L72.2 172.4C60.9 165.9 54 153.9 54 140.9V95.5Z" fill="url(#glassBody)" fill-opacity="0.42" stroke="url(#glassEdge)" stroke-width="2.4" filter="url(#crystalShadow)"/>
+  <path d="M60 92C60 82.1 65.3 73 73.8 68.1L115.2 44.2C123.1 39.6 132.9 39.6 140.8 44.2L181.8 67.9C190.3 72.8 195.6 81.9 195.6 91.7" stroke="white" stroke-opacity="0.52" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M65 112L128 74L191 112L128 149L65 112Z" fill="#FFFFFF" fill-opacity="0.5"/>
+  <path d="M65 112L128 74L191 112L128 149L65 112Z" fill="url(#capTop)" fill-opacity="0.72" stroke="url(#glassEdge)" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M88 129L128 151L168 129V158C156 171 101 171 88 158V129Z" fill="url(#capUnder)" fill-opacity="0.78" stroke="white" stroke-opacity="0.38" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M80 111L128 83L176 111" stroke="white" stroke-opacity="0.62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 121L128 143L164 121" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 75L178 106" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="178" cy="106" r="7" fill="#FFFFFF" fill-opacity="0.88"/>
+  <path d="M178 112C184 124 185 138 180 152" stroke="url(#tassel)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M174 154L187 154L181 170L174 154Z" fill="url(#tassel)" fill-opacity="0.92"/>
+  <path d="M196 51L200 62L211 66L200 70L196 81L192 70L181 66L192 62L196 51Z" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="254" y="130" fill="url(#word)" font-family="Manrope, Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="74" font-weight="800" letter-spacing="-2">Skwap</text>
+  <path d="M260 160C331 171 430 171 507 157" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" opacity="0.82"/>
+  <circle cx="530" cy="154" r="5" fill="#C13A98" opacity="0.86"/>
+</svg>

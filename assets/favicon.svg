@@ -1,0 +1,30 @@
+<svg width="64" height="64" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="glassBody" x1="58" y1="38" x2="202" y2="206" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FDFF" stop-opacity="0.92"/>
+      <stop offset="0.18" stop-color="#35B8E8" stop-opacity="0.84"/>
+      <stop offset="0.42" stop-color="#3F5FE0" stop-opacity="0.84"/>
+      <stop offset="0.7" stop-color="#7B35D8" stop-opacity="0.84"/>
+      <stop offset="1" stop-color="#C93496" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="glassEdge" x1="46" y1="52" x2="212" y2="192" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.32" stop-color="#59CFEA"/>
+      <stop offset="0.68" stop-color="#5732CF"/>
+      <stop offset="1" stop-color="#DFA9D4"/>
+    </linearGradient>
+    <filter id="shadow" x="28" y="20" width="206" height="210" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="16" flood-color="#050817" flood-opacity="0.45"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#5530C9" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <path d="M54 95.5C54 82.5 60.9 70.5 72.2 64L111.7 41.2C122 35.2 134.8 35.2 145.1 41.2L184.2 63.8C195.5 70.3 202.4 82.3 202.4 95.3V140.7C202.4 153.7 195.5 165.7 184.2 172.2L144.7 195C134.4 201 121.6 201 111.3 195L72.2 172.4C60.9 165.9 54 153.9 54 140.9V95.5Z" fill="url(#glassBody)" fill-opacity="0.52" stroke="url(#glassEdge)" stroke-width="4" filter="url(#shadow)"/>
+  <path d="M65 112L128 74L191 112L128 149L65 112Z" fill="#FFFFFF" fill-opacity="0.55"/>
+  <path d="M65 112L128 74L191 112L128 149L65 112Z" fill="url(#glassEdge)" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M88 129L128 151L168 129V158C156 171 101 171 88 158V129Z" fill="url(#glassBody)" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M128 75L178 106" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="178" cy="106" r="7" fill="#FFFFFF"/>
+  <path d="M178 112C184 124 185 138 180 152" stroke="url(#glassEdge)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M174 154L187 154L181 170L174 154Z" fill="url(#glassEdge)"/>
+  <path d="M196 51L200 62L211 66L200 70L196 81L192 70L181 66L192 62L196 51Z" fill="#FFFFFF"/>
+</svg>

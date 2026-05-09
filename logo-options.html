@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skwap Glass Logo</title>
+    <meta name="theme-color" content="#050712" />
+    <link rel="manifest" href="site.webmanifest?v=brand-assets-20260509" />
+    <link rel="icon" href="assets/favicon-16.png?v=brand-assets-20260509" sizes="16x16" type="image/png" />
+    <link rel="icon" href="assets/favicon-32.png?v=brand-assets-20260509" sizes="32x32" type="image/png" />
+    <link rel="icon" href="assets/icon-192.png?v=brand-assets-20260509" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=brand-assets-20260509" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,760&family=Manrope:wght@500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050712;
+        --ink: #f8fbff;
+        --muted: #aeb8d3;
+        --line: rgba(255, 255, 255, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Manrope, sans-serif;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 50% 32%, rgba(85, 48, 201, 0.24), transparent 30%),
+          radial-gradient(circle at 38% 28%, rgba(14, 165, 233, 0.18), transparent 24%),
+          radial-gradient(circle at 65% 42%, rgba(201, 52, 150, 0.15), transparent 30%),
+          linear-gradient(180deg, #03040b 0%, #0b1020 52%, #050712 100%);
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        content: "";
+        opacity: 0.22;
+        background-image:
+          linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: radial-gradient(circle at center, black, transparent 72%);
+      }
+
+      a { color: inherit; text-decoration: none; }
+
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 42px 0 70px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 54px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 900;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        filter: drop-shadow(0 14px 28px rgba(85, 48, 201, 0.28));
+      }
+
+      .back {
+        padding: 10px 15px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .hero {
+        display: grid;
+        gap: 28px;
+        justify-items: center;
+        padding: 46px 20px 58px;
+        border: 1px solid var(--line);
+        border-radius: 34px;
+        background:
+          radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.1), transparent 24%),
+          linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+        box-shadow: 0 34px 100px rgba(0, 0, 0, 0.42);
+      }
+
+      .hero-lockup {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(18px, 3vw, 34px);
+        width: min(720px, 100%);
+      }
+
+      .hero-mark {
+        width: clamp(150px, 21vw, 230px);
+        height: auto;
+        filter: drop-shadow(0 26px 42px rgba(0,0,0,.36));
+      }
+
+      .wordmark {
+        display: grid;
+        gap: 10px;
+      }
+
+      .wordmark span {
+        font-size: clamp(58px, 8vw, 96px);
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        line-height: .9;
+        background: linear-gradient(100deg, #ffffff 4%, #9fe7f2 34%, #b8a7ea 66%, #dfa9d4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .wordmark::after {
+        width: 92%;
+        height: 7px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #0ea5e9, #5732cf 54%, #c93496);
+        content: "";
+      }
+
+      h1 {
+        max-width: 850px;
+        margin: 0;
+        font-family: Fraunces, serif;
+        font-size: clamp(40px, 7vw, 82px);
+        line-height: 0.96;
+        text-align: center;
+      }
+
+      .lede {
+        max-width: 720px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.65;
+        text-align: center;
+      }
+
+      .usage {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .install-preview {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        margin-top: 24px;
+      }
+
+      .tile {
+        display: grid;
+        min-height: 180px;
+        place-items: center;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: rgba(255,255,255,.055);
+      }
+
+      .tile.dark { background: #050712; }
+      .tile.light { background: #f8fbff; }
+      .tile.soft {
+        background:
+          radial-gradient(circle at 50% 50%, rgba(85,48,201,.16), transparent 40%),
+          rgba(255,255,255,.065);
+      }
+
+      .tile img {
+        width: 126px;
+        height: auto;
+        max-height: 118px;
+        object-fit: contain;
+        filter: drop-shadow(0 20px 34px rgba(0,0,0,.34));
+      }
+
+      .tile.logo img {
+        width: min(220px, 100%);
+        height: auto;
+      }
+
+      .mini-lockup {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .mini-lockup img {
+        width: 112px;
+      }
+
+      .mini-lockup strong {
+        font-size: clamp(34px, 5vw, 48px);
+        letter-spacing: -0.06em;
+        background: linear-gradient(100deg, #ffffff 4%, #9fe7f2 34%, #b8a7ea 66%, #dfa9d4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .phone {
+        position: relative;
+        overflow: hidden;
+        min-height: 620px;
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 42px;
+        background:
+          radial-gradient(circle at 16% 12%, rgba(14,165,233,.32), transparent 28%),
+          radial-gradient(circle at 84% 22%, rgba(201,52,150,.28), transparent 30%),
+          radial-gradient(circle at 52% 76%, rgba(85,48,201,.34), transparent 34%),
+          linear-gradient(150deg, #050814 0%, #11172b 48%, #080913 100%);
+        box-shadow: 0 26px 84px rgba(0,0,0,.36);
+      }
+
+      .phone::before {
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        width: 92px;
+        height: 26px;
+        border-radius: 999px;
+        background: rgba(0,0,0,.58);
+        content: "";
+        transform: translateX(-50%);
+      }
+
+      .status {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        padding: 28px 28px 0;
+        color: rgba(255,255,255,.86);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .screen-label {
+        position: relative;
+        z-index: 1;
+        margin: 42px 28px 28px;
+      }
+
+      .screen-label p {
+        margin: 0;
+        color: rgba(255,255,255,.62);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .screen-label h2 {
+        margin: 5px 0 0;
+        font-size: 26px;
+        line-height: 1.05;
+      }
+
+      .app-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px 18px;
+        padding: 0 28px;
+      }
+
+      .app {
+        display: grid;
+        gap: 8px;
+        justify-items: center;
+        color: rgba(255,255,255,.82);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .placeholder-icon,
+      .skwap-icon {
+        width: 64px;
+        height: 64px;
+        box-shadow: 0 14px 30px rgba(0,0,0,.3);
+      }
+
+      .placeholder-icon {
+        border-radius: 17px;
+        background:
+          linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.04)),
+          rgba(255,255,255,.12);
+      }
+
+      .skwap-icon {
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255,255,255,.22);
+        background:
+          radial-gradient(circle at 34% 24%, rgba(255,255,255,.22), transparent 28%),
+          linear-gradient(145deg, #07111f 0%, #121933 46%, #060710 100%);
+      }
+
+      .skwap-icon img {
+        width: 62px;
+        height: auto;
+        max-height: 58px;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 16px rgba(0,0,0,.36));
+      }
+
+      .ios .skwap-icon,
+      .ios .placeholder-icon {
+        border-radius: 18px;
+      }
+
+      .android .skwap-icon,
+      .android .placeholder-icon {
+        border-radius: 50%;
+      }
+
+      .android .skwap-icon {
+        background:
+          radial-gradient(circle at 32% 24%, rgba(255,255,255,.22), transparent 28%),
+          conic-gradient(from 220deg, #07111f, #182045, #5732cf, #c93496, #0ea5e9, #07111f);
+      }
+
+      .dock,
+      .search-pill {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 28px;
+        z-index: 1;
+      }
+
+      .dock {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        padding: 16px;
+        border: 1px solid rgba(255,255,255,.16);
+        border-radius: 30px;
+        background: rgba(255,255,255,.1);
+        backdrop-filter: blur(18px);
+      }
+
+      .search-pill {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 54px;
+        padding: 0 18px;
+        border: 1px solid rgba(255,255,255,.16);
+        border-radius: 999px;
+        background: rgba(255,255,255,.92);
+        color: #3d465c;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .search-pill::before {
+        width: 18px;
+        height: 18px;
+        border: 3px solid #3d465c;
+        border-radius: 50%;
+        content: "";
+      }
+
+      @media (max-width: 760px) {
+        .topbar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .usage,
+        .install-preview {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-lockup {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="topbar">
+        <a class="brand" href="./">
+          <img src="assets/skwap-glass-cap-s.png?v=blue-glass-clean-20260509" alt="" />
+          <span>Skwap</span>
+        </a>
+        <a class="back" href="./">Back to launch page</a>
+      </div>
+
+      <section class="hero">
+        <div class="hero-lockup" aria-label="Skwap glass logo">
+          <img class="hero-mark" src="assets/skwap-glass-cap-s.png?v=blue-glass-clean-20260509" alt="" />
+          <div class="wordmark" aria-hidden="true"><span>Skwap</span></div>
+        </div>
+        <h1>3D glass identity for Skwap.</h1>
+        <p class="lede">
+          A floating isometric glass graduation cap with translucent cyan, blue, purple, and pink refractions, paired with a clean modern wordmark.
+        </p>
+      </section>
+
+      <section class="usage" aria-label="Logo usage examples">
+        <div class="tile dark"><img src="assets/skwap-glass-cap-s.png?v=blue-glass-clean-20260509" alt="Skwap mark on dark background" /></div>
+        <div class="tile light"><img src="assets/skwap-glass-cap-s.png?v=blue-glass-clean-20260509" alt="Skwap mark on light background" /></div>
+        <div class="tile logo soft">
+          <div class="mini-lockup">
+            <img src="assets/skwap-glass-cap-s.png?v=blue-glass-clean-20260509" alt="" />
+            <strong>Skwap</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-preview" aria-label="Installed app icon previews">
+        <article class="phone ios" aria-label="Skwap installed on iOS home screen">
+          <div class="status"><span>9:41</span><span>5G 100%</span></div>
+          <div class="screen-label">
+            <p>iOS</p>
+            <h2>Home Screen</h2>
+          </div>
+          <div class="app-grid">
+            <div class="app"><span class="placeholder-icon"></span><span>Mail</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Calendar</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Photos</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Notes</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Wallet</span></div>
+            <div class="app"><span class="skwap-icon"><img src="assets/skwap-glass-cap-s.png?v=blue-glass-clean-20260509" alt="" /></span><span>Skwap</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Maps</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Clock</span></div>
+          </div>
+          <div class="dock">
+            <span class="placeholder-icon"></span>
+            <span class="placeholder-icon"></span>
+            <span class="placeholder-icon"></span>
+            <span class="placeholder-icon"></span>
+          </div>
+        </article>
+
+        <article class="phone android" aria-label="Skwap installed on Android launcher">
+          <div class="status"><span>9:41</span><span>LTE 100%</span></div>
+          <div class="screen-label">
+            <p>Android</p>
+            <h2>Launcher</h2>
+          </div>
+          <div class="app-grid">
+            <div class="app"><span class="placeholder-icon"></span><span>Gmail</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Drive</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Chrome</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Camera</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Files</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Meet</span></div>
+            <div class="app"><span class="skwap-icon"><img src="assets/skwap-glass-cap-s.png?v=blue-glass-clean-20260509" alt="" /></span><span>Skwap</span></div>
+            <div class="app"><span class="placeholder-icon"></span><span>Play</span></div>
+          </div>
+          <div class="search-pill">Search apps</div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

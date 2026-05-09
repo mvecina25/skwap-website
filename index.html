@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="SKWAP helps Filipino students discover, filter, save, and track scholarship opportunities from trusted school and government sources."
+    />
+    <title>SKWAP | Scholarships, easier to find</title>
+    <meta name="theme-color" content="#070912" />
+    <link rel="manifest" href="site.webmanifest?v=brand-assets-20260509" />
+    <link rel="icon" href="assets/favicon-16.png?v=brand-assets-20260509" sizes="16x16" type="image/png" />
+    <link rel="icon" href="assets/favicon-32.png?v=brand-assets-20260509" sizes="32x32" type="image/png" />
+    <link rel="icon" href="assets/icon-192.png?v=brand-assets-20260509" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=brand-assets-20260509" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,850&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #f8fbff;
+        --muted: #b9c2d6;
+        --quiet: #79839c;
+        --bg: #070912;
+        --bg-2: #10132a;
+        --panel: rgba(255, 255, 255, 0.08);
+        --panel-strong: rgba(255, 255, 255, 0.13);
+        --line: rgba(255, 255, 255, 0.14);
+        --indigo: #6366f1;
+        --violet: #a78bfa;
+        --pink: #ec4899;
+        --cyan: #23d6e8;
+        --mint: #35d39b;
+        --yellow: #f5c84c;
+        --shadow: 0 28px 90px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--bg);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-width: 320px;
+        background:
+          linear-gradient(135deg, rgba(99, 102, 241, 0.18), transparent 32%),
+          linear-gradient(215deg, rgba(35, 214, 232, 0.12), transparent 26%),
+          linear-gradient(180deg, #070912 0%, #10132a 45%, #070912 100%);
+        color: var(--ink);
+        font-family: Manrope, sans-serif;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        content: "";
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 78%);
+      }
+
+      body::after {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        content: "";
+        opacity: 0.16;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.45) 0.8px, transparent 0.8px);
+        background-size: 18px 18px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .shell {
+        width: min(1160px, calc(100% - 36px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(7, 9, 18, 0.76);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+        gap: 20px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+      }
+
+      .brand-logo {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        filter: drop-shadow(0 14px 28px rgba(85, 48, 201, 0.28));
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .nav-links a {
+        transition: color 180ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      .nav-cta {
+        padding: 10px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--ink);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 500px;
+        align-items: center;
+        gap: 54px;
+        padding: 68px 0 54px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 12px;
+        margin-bottom: 22px;
+        background: rgba(53, 211, 155, 0.1);
+        border: 1px solid rgba(53, 211, 155, 0.24);
+        border-radius: 999px;
+        color: #b8f7df;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .ping {
+        width: 8px;
+        height: 8px;
+        background: var(--mint);
+        border-radius: 50%;
+        box-shadow: 0 0 0 6px rgba(53, 211, 155, 0.11);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        max-width: 680px;
+        font-family: Fraunces, serif;
+        font-size: clamp(58px, 8vw, 118px);
+        line-height: 0.88;
+        letter-spacing: 0;
+      }
+
+      .gradient-text {
+        display: inline;
+        color: transparent;
+        background: linear-gradient(100deg, #ffffff 5%, #b6e9ff 44%, #f2c2ff 86%);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      .hero-copy {
+        max-width: 620px;
+        margin-top: 25px;
+        color: var(--muted);
+        font-size: clamp(17px, 2vw, 21px);
+        line-height: 1.65;
+      }
+
+      .store-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .store-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 178px;
+        padding: 12px 16px;
+        background: #f8fbff;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 15px;
+        color: #07101f;
+        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .store-badge:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.34);
+      }
+
+      .store-icon {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        background: #07101f;
+        border-radius: 9px;
+        color: white;
+      }
+
+      .store-text {
+        display: grid;
+        line-height: 1.05;
+      }
+
+      .store-text span {
+        color: #4a5366;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .store-text strong {
+        font-size: 16px;
+        font-weight: 900;
+      }
+
+      .trust-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 32px;
+        color: var(--quiet);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .trust-strip span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 7px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.045);
+      }
+
+      .phone-stage {
+        position: relative;
+        min-height: 654px;
+      }
+
+      .phone {
+        position: absolute;
+        width: 282px;
+        min-height: 590px;
+        padding: 13px;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04));
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 42px;
+        box-shadow: var(--shadow);
+      }
+
+      .phone.primary {
+        top: 12px;
+        right: 94px;
+        z-index: 3;
+      }
+
+      .phone.secondary {
+        top: 92px;
+        right: 0;
+        z-index: 2;
+        transform: rotate(5deg) scale(0.92);
+        opacity: 0.86;
+      }
+
+      .phone.third {
+        top: 128px;
+        left: 0;
+        z-index: 1;
+        transform: rotate(-7deg) scale(0.84);
+        opacity: 0.72;
+      }
+
+      .screen {
+        min-height: 564px;
+        overflow: hidden;
+        background:
+          linear-gradient(145deg, #151140 0%, #46368a 52%, #22284d 100%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 31px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      }
+
+      .screen-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 18px 8px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .notch {
+        width: 78px;
+        height: 20px;
+        background: #080a13;
+        border-radius: 0 0 16px 16px;
+      }
+
+      .screen-content {
+        padding: 16px;
+      }
+
+      .app-title {
+        margin-bottom: 10px;
+        color: white;
+        font-size: 24px;
+        font-weight: 900;
+      }
+
+      .app-sub {
+        margin-bottom: 16px;
+        color: rgba(255, 255, 255, 0.54);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .search-pill {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 13px 14px;
+        margin-bottom: 12px;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 17px;
+        color: rgba(255, 255, 255, 0.54);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .scholarship-card {
+        margin-top: 10px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 20px;
+      }
+
+      .tag-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 9px;
+        margin-bottom: 10px;
+      }
+
+      .mini-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 8px;
+        border-radius: 999px;
+        color: #e8edff;
+        background: rgba(99, 102, 241, 0.24);
+        font-size: 10px;
+        font-weight: 900;
+      }
+
+      .mini-tag.open {
+        color: #b9f7dd;
+        background: rgba(53, 211, 155, 0.16);
+      }
+
+      .card-title {
+        color: white;
+        font-size: 15px;
+        font-weight: 900;
+        line-height: 1.25;
+      }
+
+      .card-meta {
+        margin-top: 8px;
+        color: rgba(255, 255, 255, 0.54);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .bottom-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        padding: 13px 12px 15px;
+        margin: 12px;
+        background: rgba(7, 9, 18, 0.68);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        color: rgba(255, 255, 255, 0.44);
+        font-size: 10px;
+        font-weight: 900;
+        text-align: center;
+      }
+
+      .bottom-tabs .active {
+        color: #d9ccff;
+      }
+
+      .float-note {
+        position: absolute;
+        right: 18px;
+        bottom: 62px;
+        z-index: 4;
+        width: 196px;
+        padding: 15px;
+        background: rgba(248, 251, 255, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.76);
+        border-radius: 22px;
+        color: #111827;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      }
+
+      .float-note strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .float-note span {
+        display: block;
+        margin-top: 4px;
+        color: #586174;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .section {
+        padding: 90px 0;
+      }
+
+      #sources {
+        padding-top: 36px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 28px;
+        margin-bottom: 32px;
+      }
+
+      .section-kicker {
+        margin-bottom: 12px;
+        color: var(--cyan);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        max-width: 760px;
+        font-family: Fraunces, serif;
+        font-size: clamp(36px, 5vw, 68px);
+        line-height: 0.98;
+      }
+
+      .section-lede {
+        max-width: 430px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .source-wall {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 28px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.045);
+      }
+
+      .source {
+        display: grid;
+        min-height: 112px;
+        place-items: center;
+        padding: 20px 12px;
+        border-right: 1px solid rgba(255, 255, 255, 0.09);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 13px;
+        font-weight: 900;
+        text-align: center;
+      }
+
+      .source:nth-child(6n) {
+        border-right: 0;
+      }
+
+      .source.highlight {
+        background: rgba(35, 214, 232, 0.08);
+        color: #d7fbff;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .feature {
+        min-height: 250px;
+        padding: 22px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+      }
+
+      .feature-icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 22px;
+        place-items: center;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--cyan);
+      }
+
+      .feature h3 {
+        margin-bottom: 10px;
+        font-size: 20px;
+        line-height: 1.2;
+      }
+
+      .feature p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.62;
+      }
+
+      .preview-band {
+        background:
+          linear-gradient(90deg, rgba(53, 211, 155, 0.09), transparent 34%),
+          linear-gradient(270deg, rgba(236, 72, 153, 0.11), transparent 40%),
+          rgba(255, 255, 255, 0.045);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .preview {
+        display: grid;
+        grid-template-columns: 0.78fr 1.22fr;
+        align-items: center;
+        gap: 50px;
+      }
+
+      .mini-dashboard {
+        display: grid;
+        gap: 14px;
+      }
+
+      .dash-row {
+        display: grid;
+        grid-template-columns: 82px 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 16px;
+        background: rgba(7, 9, 18, 0.48);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+      }
+
+      .dash-logo {
+        display: grid;
+        min-height: 54px;
+        place-items: center;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.09);
+        color: #e8edff;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .dash-row h3 {
+        font-size: 16px;
+      }
+
+      .dash-row p {
+        margin-top: 4px;
+        color: var(--quiet);
+        font-size: 13px;
+      }
+
+      .status {
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: rgba(53, 211, 155, 0.13);
+        color: #b9f7dd;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr 0.9fr;
+        gap: 16px;
+      }
+
+      .quote {
+        padding: 26px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+      }
+
+      .quote.large {
+        min-height: 310px;
+        background: linear-gradient(145deg, rgba(99, 102, 241, 0.15), rgba(35, 214, 232, 0.08));
+      }
+
+      .stars {
+        margin-bottom: 18px;
+        color: var(--yellow);
+        letter-spacing: 0.08em;
+      }
+
+      .quote p {
+        color: #eef4ff;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .quote.large p {
+        font-family: Fraunces, serif;
+        font-size: clamp(25px, 3vw, 38px);
+        line-height: 1.08;
+      }
+
+      .quote footer {
+        margin-top: 22px;
+        color: var(--quiet);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .final-cta {
+        padding-bottom: 42px;
+      }
+
+      .cta-panel {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 28px;
+        padding: 42px;
+        background:
+          linear-gradient(120deg, rgba(99, 102, 241, 0.23), rgba(35, 214, 232, 0.09) 54%, rgba(236, 72, 153, 0.14)),
+          rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 32px;
+      }
+
+      .cta-panel h2 {
+        max-width: 720px;
+      }
+
+      .cta-panel p {
+        max-width: 590px;
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 28px 0 38px;
+        color: var(--quiet);
+        font-size: 13px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 16px;
+      }
+
+      .icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      @media (max-width: 980px) {
+        .hero,
+        .preview {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding-top: 46px;
+        }
+
+        .phone-stage {
+          width: min(500px, 100%);
+          min-height: 610px;
+          margin: 0 auto;
+        }
+
+        .feature-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .source-wall {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .source:nth-child(6n) {
+          border-right: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .source:nth-child(3n) {
+          border-right: 0;
+        }
+
+        .testimonial-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cta-panel {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .shell {
+          width: calc(100% - 28px);
+          max-width: 362px;
+          margin-right: auto;
+          margin-left: 14px;
+        }
+
+        .nav-inner {
+          min-height: 68px;
+        }
+
+        .nav-links a:not(.nav-cta) {
+          display: none;
+        }
+
+        .hero {
+          min-height: auto;
+          padding-bottom: 34px;
+        }
+
+        h1 {
+          max-width: 100%;
+          font-size: clamp(42px, 12.5vw, 49px);
+          line-height: 0.94;
+        }
+
+        .store-badge {
+          width: 100%;
+        }
+
+        .phone-stage {
+          min-height: 540px;
+        }
+
+        .phone {
+          width: 248px;
+          min-height: 512px;
+        }
+
+        .screen {
+          min-height: 486px;
+        }
+
+        .phone.primary {
+          right: 28px;
+        }
+
+        .phone.secondary {
+          right: -18px;
+        }
+
+        .phone.third {
+          left: -32px;
+        }
+
+        .float-note {
+          right: 2px;
+          bottom: 20px;
+        }
+
+        .section {
+          padding: 68px 0;
+        }
+
+        .section-header {
+          display: block;
+        }
+
+        .section-lede {
+          margin-top: 18px;
+        }
+
+        .feature-grid,
+        .source-wall {
+          grid-template-columns: 1fr;
+        }
+
+        .source,
+        .source:nth-child(3n),
+        .source:nth-child(6n) {
+          border-right: 0;
+        }
+
+        .dash-row {
+          grid-template-columns: 64px 1fr;
+        }
+
+        .status {
+          grid-column: 2;
+          width: max-content;
+        }
+
+        .cta-panel {
+          padding: 28px 20px;
+          border-radius: 24px;
+        }
+
+        .footer {
+          display: grid;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .phone.primary {
+          animation: settle 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        .phone.secondary {
+          animation: settle-soft 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        .phone.third {
+          animation: settle-side 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        .float-note {
+          animation: lift 3.8s ease-in-out infinite;
+        }
+      }
+
+      @keyframes settle {
+        from {
+          opacity: 0;
+          transform: translateY(28px) scale(0.96);
+        }
+      }
+
+      @keyframes settle-soft {
+        from {
+          opacity: 0;
+          transform: translateY(42px) rotate(7deg) scale(0.88);
+        }
+      }
+
+      @keyframes settle-side {
+        from {
+          opacity: 0;
+          transform: translateY(46px) rotate(-9deg) scale(0.8);
+        }
+      }
+
+      @keyframes lift {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main navigation">
+      <div class="shell nav-inner">
+        <a class="brand" href="#top" aria-label="SKWAP home">
+          <img class="brand-logo" src="assets/skwap-glass-cap-s.png?v=blue-glass-clean-20260509" alt="" width="42" height="42" />
+          <span>Skwap</span>
+        </a>
+        <div class="nav-links">
+          <a href="#sources">Sources</a>
+          <a href="#features">Features</a>
+          <a href="#preview">Preview</a>
+          <a class="nav-cta" href="#download">Get the app</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="top">
+      <section class="shell hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow"><span class="ping"></span> Philippine scholarship finder</div>
+          <h1 id="hero-title"><span class="gradient-text">Find scholarships before the deadline finds you.</span></h1>
+          <p class="hero-copy">
+            SKWAP brings school and government scholarship opportunities into one clean app, so students can search faster,
+            save what fits, and stay ready for the next opening.
+          </p>
+
+          <div class="store-row" aria-label="Download links">
+            <a class="store-badge" href="#download" aria-label="Download on the App Store">
+              <span class="store-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M16.2 2.5c.1 1.4-.4 2.6-1.3 3.6-.9 1-2.1 1.6-3.3 1.5-.1-1.3.4-2.6 1.3-3.5.9-1 2.2-1.6 3.3-1.6Z" fill="currentColor" />
+                  <path d="M20 17.3c-.4.9-.7 1.4-1.2 2.2-.8 1.2-1.9 2.8-3.3 2.8-1.2 0-1.5-.8-3.2-.8-1.6 0-2 .8-3.1.8-1.4.1-2.5-1.5-3.3-2.7-2.2-3.3-2.4-7.2-1.1-9.3 1-1.5 2.4-2.3 3.8-2.3 1.5 0 2.4.8 3.6.8 1.2 0 1.9-.8 3.6-.8 1.3 0 2.7.7 3.7 2-3.3 1.8-2.8 6.5.5 7.3Z" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="store-text"><span>Download on the</span><strong>App Store</strong></span>
+            </a>
+            <a class="store-badge" href="#download" aria-label="Get it on Google Play">
+              <span class="store-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4.1 3.2c-.4.3-.6.8-.6 1.5v14.6c0 .7.2 1.2.6 1.5l8.6-8.8-8.6-8.8Z" fill="currentColor" opacity=".75" />
+                  <path d="m14 10.7 2.8-2.8L6.2 2.2c-.4-.2-.8-.2-1.2 0l9 8.5Z" fill="currentColor" />
+                  <path d="m14 13.3-9 8.5c.4.2.8.2 1.2 0l10.6-5.7-2.8-2.8Z" fill="currentColor" />
+                  <path d="m19.5 10.1-2-1.1-3.2 3 3.2 3 2-1.1c1.3-.7 1.3-3.1 0-3.8Z" fill="currentColor" opacity=".85" />
+                </svg>
+              </span>
+              <span class="store-text"><span>Get it on</span><strong>Google Play</strong></span>
+            </a>
+          </div>
+
+          <div class="trust-strip" aria-label="Product highlights">
+            <span>CHED and DOST</span>
+            <span>Schools across PH</span>
+            <span>Deadline tracking</span>
+          </div>
+        </div>
+
+        <div class="phone-stage" aria-label="SKWAP app preview">
+          <div class="phone third" aria-hidden="true">
+            <div class="screen">
+              <div class="screen-top"><span>9:41</span><span class="notch"></span><span>5G</span></div>
+              <div class="screen-content">
+                <div class="app-title">Saved</div>
+                <p class="app-sub">Keep your shortlist close.</p>
+                <div class="scholarship-card">
+                  <div class="tag-row"><span class="mini-tag">Full Ride</span><span class="mini-tag open">Open</span></div>
+                  <div class="card-title">DOST-SEI Undergraduate Scholarship</div>
+                  <div class="card-meta">Deadline watch enabled</div>
+                </div>
+                <div class="scholarship-card">
+                  <div class="tag-row"><span class="mini-tag">Tuition</span><span class="mini-tag open">Open</span></div>
+                  <div class="card-title">Ateneo Financial Aid Grant</div>
+                  <div class="card-meta">For incoming freshmen</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone secondary" aria-hidden="true">
+            <div class="screen">
+              <div class="screen-top"><span>9:41</span><span class="notch"></span><span>5G</span></div>
+              <div class="screen-content">
+                <div class="app-title">Search</div>
+                <p class="app-sub">Filter by benefit, school, level, region, and source type.</p>
+                <div class="search-pill">Search scholarships...</div>
+                <div class="scholarship-card">
+                  <div class="tag-row"><span class="mini-tag">Stipend</span><span class="mini-tag open">Open</span></div>
+                  <div class="card-title">CHED Merit Scholarship Program</div>
+                  <div class="card-meta">Nationwide · College · Government</div>
+                </div>
+                <div class="scholarship-card">
+                  <div class="tag-row"><span class="mini-tag">TVET</span><span class="mini-tag open">Open</span></div>
+                  <div class="card-title">TESDA Training Scholarship</div>
+                  <div class="card-meta">Skills training and certification</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone primary">
+            <div class="screen">
+              <div class="screen-top"><span>9:41</span><span class="notch"></span><span>5G</span></div>
+              <div class="screen-content">
+                <div class="app-title">Good morning!</div>
+                <p class="app-sub">Scholarships matched to your goals, refreshed from official sources.</p>
+                <div class="search-pill">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m21 21-4.3-4.3m1.3-5.2a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  Search scholarships...
+                </div>
+                <div class="scholarship-card">
+                  <div class="tag-row"><span class="mini-tag">Free Tuition</span><span class="mini-tag open">Open</span></div>
+                  <div class="card-title">University of the Philippines Financial Assistance</div>
+                  <div class="card-meta">UP System · Undergraduate · Needs based</div>
+                </div>
+                <div class="scholarship-card">
+                  <div class="tag-row"><span class="mini-tag">Stipend</span><span class="mini-tag open">Open</span></div>
+                  <div class="card-title">CHED Tulong Dunong Program</div>
+                  <div class="card-meta">Government · Nationwide · College</div>
+                </div>
+              </div>
+              <div class="bottom-tabs">
+                <span class="active">Home</span>
+                <span>Search</span>
+                <span>Saved</span>
+                <span>Profile</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-note">
+            <strong>Deadline reminder set</strong>
+            <span>SKWAP keeps your saved opportunities from slipping away.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" class="section shell">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Trusted coverage</div>
+            <h2>One place for scholarships scattered across the web.</h2>
+          </div>
+          <p class="section-lede">
+            SKWAP collects opportunities from public school and government scholarship pages, then makes them easier to
+            scan on mobile.
+          </p>
+        </div>
+        <div class="source-wall" aria-label="Sample SKWAP scholarship sources">
+          <div class="source highlight">CHED</div>
+          <div class="source highlight">DOST</div>
+          <div class="source">TESDA</div>
+          <div class="source">UP System</div>
+          <div class="source">Ateneo</div>
+          <div class="source">DLSU</div>
+          <div class="source">UST</div>
+          <div class="source">PUP</div>
+          <div class="source">FEU</div>
+          <div class="source">Mapua</div>
+          <div class="source">Silliman</div>
+          <div class="source">More schools</div>
+        </div>
+      </section>
+
+      <section id="features" class="section shell">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Built for students</div>
+            <h2>Search less. Prepare better.</h2>
+          </div>
+          <p class="section-lede">
+            The mobile app keeps the core workflow tight: discover, filter, save, and act before a scholarship closes.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m21 21-4.3-4.3m1.3-5.2a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Fast scholarship search</h3>
+            <p>Find opportunities by benefit, school, level, region, and source type without opening ten separate tabs.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 21 12 17 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Saved shortlist</h3>
+            <p>Bookmark grants that fit your plan, then come back when documents, grades, or forms are ready.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Deadline awareness</h3>
+            <p>Track opening and closing dates so the best opportunities stay visible while there is still time to apply.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 12.8 11.2 15 16 9m5 3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Eligibility cues</h3>
+            <p>See high-level fit signals for school type, student level, benefit category, and location before reading the full page.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="preview" class="section preview-band">
+        <div class="shell preview">
+          <div>
+            <div class="section-kicker">Live app feel</div>
+            <h2>Clean enough for daily checking. Dense enough for real decisions.</h2>
+            <p class="section-lede">
+              SKWAP is designed around the practical rhythm of applications: compare sources, watch dates, and keep the next
+              requirement within reach.
+            </p>
+          </div>
+
+          <div class="mini-dashboard" aria-label="Example scholarship list">
+            <div class="dash-row">
+              <div class="dash-logo">CHED</div>
+              <div>
+                <h3>CHED Merit Scholarship Program</h3>
+                <p>Nationwide · College · Stipend</p>
+              </div>
+              <span class="status">Open</span>
+            </div>
+            <div class="dash-row">
+              <div class="dash-logo">DOST</div>
+              <div>
+                <h3>DOST-SEI Undergraduate Scholarship</h3>
+                <p>STEM programs · Full support · Deadline watch</p>
+              </div>
+              <span class="status">Saved</span>
+            </div>
+            <div class="dash-row">
+              <div class="dash-logo">UP</div>
+              <div>
+                <h3>UP Financial Assistance</h3>
+                <p>Needs based · Undergraduate · School source</p>
+              </div>
+              <span class="status">Match</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" aria-labelledby="reviews-title">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Early signal</div>
+            <h2 id="reviews-title">For students who would rather apply than hunt.</h2>
+          </div>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="quote large">
+            <div class="stars">★★★★★</div>
+            <p>"The best version of scholarship search is the one that lets you stop searching and start preparing."</p>
+            <footer>SKWAP product principle</footer>
+          </article>
+          <article class="quote">
+            <div class="stars">★★★★★</div>
+            <p>Everything important is close: source, benefit, student level, and deadline.</p>
+            <footer>Built for application season</footer>
+          </article>
+          <article class="quote">
+            <div class="stars">★★★★★</div>
+            <p>A mobile-first directory for students checking opportunities between classes, commutes, and deadlines.</p>
+            <footer>Designed in the Philippines</footer>
+          </article>
+        </div>
+      </section>
+
+      <section id="download" class="section final-cta shell">
+        <div class="cta-panel">
+          <div>
+            <div class="section-kicker">Get SKWAP</div>
+            <h2>Scholarship discovery, finally in your pocket.</h2>
+            <p>
+              Use SKWAP to browse trusted scholarship sources, save promising opportunities, and keep your application plan
+              moving.
+            </p>
+          </div>
+          <div class="store-row">
+            <a class="store-badge" href="#" aria-label="App Store download coming soon">
+              <span class="store-icon">A</span>
+              <span class="store-text"><span>Coming soon on</span><strong>App Store</strong></span>
+            </a>
+            <a class="store-badge" href="#" aria-label="Google Play download coming soon">
+              <span class="store-icon">G</span>
+              <span class="store-text"><span>Coming soon on</span><strong>Google Play</strong></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell footer">
+      <span>SKWAP © 2026. Scholarships, easier to find.</span>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>
